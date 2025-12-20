@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noor Al Itr | Premium Arabic Perfumes Wholesale</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -712,11 +711,6 @@
             position: relative;
         }
 
-        .cta-content {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
         .cta-title {
             font-size: 48px;
             margin-bottom: 20px;
@@ -1346,7 +1340,7 @@
     </div>
 
     <script>
-        // Product Data
+        // Product Data - UPDATED WITH PROPER IMAGES
         const products = [
             {
                 id: 1,
@@ -1365,7 +1359,7 @@
                 category: "amber",
                 price: "$189.00",
                 rating: "★★★★☆",
-                image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                image: "https://i.ibb.co/Kzq5crBG/Amber-Nights.jpg",
                 description: "Warm, sweet, and resinous. A captivating blend of vanilla, amber, and exotic spices.",
                 badge: "NEW",
                 inCart: false
@@ -1376,7 +1370,7 @@
                 category: "musk",
                 price: "$165.00",
                 rating: "★★★★★",
-                image: "https://images.unsplash.com/photo-1592945511505-0ad87c53b5c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
                 description: "A clean, animalic, and intensely personal fragrance. Timeless and powerful.",
                 badge: "",
                 inCart: true
@@ -1387,7 +1381,7 @@
                 category: "rose",
                 price: "$210.00",
                 rating: "★★★★☆",
-                image: "https://images.unsplash.com/photo-1543853128-0b5c156d1e15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                image: "https://i.ibb.co/3yKWfm5C/Rose-of-Jeddah.jpg",
                 description: "An opulent fusion of Taif rose and saffron. Luxuriously floral and spicy.",
                 badge: "LIMITED",
                 inCart: false
@@ -1398,7 +1392,7 @@
                 category: "oud",
                 price: "$275.00",
                 rating: "★★★★★",
-                image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
                 description: "Pure Oud from the heart of Arabia. Deep, complex, and long-lasting.",
                 badge: "PREMIUM",
                 inCart: false
@@ -1409,7 +1403,7 @@
                 category: "musk",
                 price: "$195.00",
                 rating: "★★★★☆",
-                image: "https://images.unsplash.com/photo-1592945511505-0ad87c53b5c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                image: "https://i.ibb.co/TDWZmXLn/Desert-Musk.jpg",
                 description: "Inspired by the vast desert landscapes. Earthy, warm, and mysterious.",
                 badge: "",
                 inCart: false
@@ -1548,10 +1542,10 @@
                         <div style="margin-bottom: 30px;">
                             <h4 style="color: var(--black); margin-bottom: 10px;">Key Notes</h4>
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">Oud</span>
-                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">Amber</span>
+                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">${product.category === 'musk' ? 'Musk' : product.category === 'oud' ? 'Oud' : product.category === 'amber' ? 'Amber' : 'Rose'}</span>
                                 <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">Sandalwood</span>
-                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">Musk</span>
+                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">${product.category === 'rose' ? 'Saffron' : 'Vanilla'}</span>
+                                <span style="background: var(--light-gray); padding: 8px 15px; border-radius: 20px;">Spices</span>
                             </div>
                         </div>
                         <button class="action-btn add-to-cart" style="width: 100%; padding: 15px; font-size: 16px;" data-id="${product.id}">
@@ -1561,6 +1555,19 @@
                     </div>
                 </div>
             `;
+            
+            // Add event listener to modal's add to cart button
+            const modalAddToCartBtn = modalContent.querySelector('.add-to-cart');
+            modalAddToCartBtn.addEventListener('click', () => {
+                if (!product.inCart) {
+                    product.inCart = true;
+                    cartItems++;
+                    cartCount.textContent = cartItems;
+                    modalAddToCartBtn.innerHTML = '<i class="fas fa-shopping-bag"></i> In Cart';
+                    showNotification(`${product.name} added to cart!`);
+                }
+            });
+            
             productModal.style.display = 'flex';
         }
 
